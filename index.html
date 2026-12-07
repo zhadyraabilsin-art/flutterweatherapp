@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 420px;
+      background-color: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* AppBar */
+    .app-bar {
+      background-color: #ffffff;
+      height: 56px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .app-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .app-bar-title {
+      color: rgba(0, 0, 0, 0.87);
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: #000000;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border-radius: 50%;
+    }
+
+    .icon-btn:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    /* Header Image */
+    .header-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Body Padding */
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .divider {
+      width: 100%;
+      border: none;
+      border-top: 1px solid #e0e0e0;
+      margin: 12px 0;
+    }
+
+    /* Weather Description */
+    .date-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #000000;
+      text-align: center;
+    }
+
+    .description-text {
+      color: rgba(0, 0, 0, 0.45);
+      font-size: 14px;
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    /* Temperature Row */
+    .temp-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 0;
+    }
+
+    .sun-icon {
+      color: #ffeb3b;
+      font-size: 28px;
+      text-shadow: 0 0 1px rgba(0,0,0,0.2);
+    }
+
+    .temp-info {
+      margin-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .temp-main {
+      color: #673ab7;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .location-text {
+      color: #9e9e9e;
+      font-size: 14px;
+    }
+
+    /* Temperature Forecast Chips (Wrap) */
+    .forecast-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #f5f5f5;
+      border: 1px solid #9e9e9e;
+      border-radius: 4px;
+      padding: 5px 12px;
+      font-size: 15px;
+      color: rgba(0, 0, 0, 0.87);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .chip:hover {
+      background-color: #e3f2fd;
+      transform: translateY(-1px);
+    }
+
+    .chip-icon {
+      color: #64b5f6;
+      font-size: 18px;
+    }
+
+    /* Footer Ratings */
+    .footer-ratings {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      padding: 4px 0 8px 0;
+    }
+
+    .footer-text {
+      font-size: 15px;
+      color: rgba(0, 0, 0, 0.87);
+    }
+
+    .stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .star-yellow {
+      color: #ffeb3b;
+      font-size: 15px;
+    }
+
+    .star-black {
+      color: #000000;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- AppBar -->
+    <header class="app-bar">
+      <div class="app-bar-left">
+        <button class="icon-btn" title="Menu">
+          <span class="material-icons">menu</span>
+        </button>
+        <span class="app-bar-title">Weather</span>
+      </div>
+      <button class="icon-btn" title="Settings">
+        <span class="material-icons">settings</span>
+      </button>
+    </header>
+
+    <!-- Header Image -->
+    <img
+      class="header-image"
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEKGTq4Q6qDiWUMwQ-SHrM4u7z59gOCfj75bDcr97sLks5ddW2BPNbaKc&s=10"
+      alt="Weather Header"
+    />
+
+    <!-- Body -->
+    <main class="content">
+      <!-- Weather Description -->
+      <div class="date-title">Tuesday-May 22</div>
+      <hr class="divider" />
+      <p class="description-text">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
+      </p>
+
+      <hr class="divider" />
+
+      <!-- Temperature -->
+      <div class="temp-row">
+        <span class="material-icons sun-icon">wb_sunny</span>
+        <div class="temp-info">
+          <span class="temp-main">15C Clear</span>
+          <span class="location-text">Murmanskaya oblast,Murmansk</span>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Temperature Forecast (8 Chips: 20C - 27C) -->
+      <div class="forecast-wrap" id="forecast-chips"></div>
+
+      <hr class="divider" />
+
+      <!-- Footer Ratings -->
+      <div class="footer-ratings">
+        <span class="footer-text">Info with openweathermap.org</span>
+        <div class="stars">
+          <span class="material-icons star-yellow">star</span>
+          <span class="material-icons star-yellow">star</span>
+          <span class="material-icons star-yellow">star</span>
+          <span class="material-icons star-black">star</span>
+          <span class="material-icons star-black">star</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const container = document.getElementById('forecast-chips');
+    for (let index = 0; index < 8; index++) {
+      const chip = document.createElement('div');
+      chip.className = 'chip';
+      chip.innerHTML = `<span class="material-icons chip-icon">wb_cloudy</span><span>${index + 20}C</span>`;
+      container.appendChild(chip);
+    }
+  </script>
+</body>
+</html>
